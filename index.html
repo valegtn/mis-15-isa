@@ -11,10 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
-      --color-blanco:#FFFFFF;            /* Fondo principal */
-      --color-negro:#c2a990;             /* Texto y botones (primario) */
-      --brand: var(--color-negro);       /* Primario */
-      --brand-2:#f6f1ea;                 /* Secundario (fondos suaves) */
+      --color-blanco:#FFFFFF;              /* Fondo principal */
+      --color-negro:#c2a990;              /* Texto y botones (primario) */
+      --brand: var(--color-negro);         /* Primario */
+      --brand-2:#f6f1ea;                   /* Secundario (fondos suaves) */
     }
     html{scroll-behavior:smooth}
     body{font-family:Montserrat,sans-serif;color:var(--color-negro);background:var(--color-blanco)}
@@ -27,27 +27,32 @@
     .sec-secundaria{background:color-mix(in oklab, var(--brand-2) 85%, white 15%)}
     .pulse{animation:pulse 2s infinite}
     @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+    /* --- SOLUCIÓN TAREA 2 --- */
+    /* Ocultamos el link de "Abrir en Maps" sin romper la estructura */
+    #mapsLink {
+        display: none;
+    }
+
   </style>
 </head>
 <body class="overflow-hidden">
 
-   <!-- Música de fondo (archivo NO incluido; se debe subir a /audio) -->
   <audio id="bgm" preload="auto" loop src="audio/love-again.mp3"></audio>
 
-  <!-- CONFIG editable -->
   <script>
     window.CONF = {
       nombre:"ISA",
       fechaISO:"2025-08-30T20:30:00-03:00",
       lugarNombre:"La Rural Pergamino",
-      lugarMaps:"https://maps.app.goo.gl/Kq9VPMWYU6c5TrD57",
+      lugarMaps:"https://maps.app.goo.gl/Kq9VPMWYU6c5TrD57", // Reemplazar con el link real de Google Maps
       hashtag:"#isafest",
       whatsapp:"+5492477467001",
       dresscode:"Formal & elegante",
       // IMÁGENES (reemplazá los links):
       imgHero:[
-      src="./img/hero.jpg"
-      ],  // IMAGEN 1 (portada)
+        src="./img/hero.jpg"
+      ],   // IMAGEN 1 (portada)
       carr1:[
         src="./img/c1.jpg",
         src="./img/c2.jpg",
@@ -59,9 +64,8 @@
         src="./img/c6.jpg"
       ],
       imgFinal:[
-      src="./img/Final.jpg"
+        src="./img/Final.jpg"
       ],
-
       // REGALOS
       titular:"Isabela Cubino",
       cuenta:"23262140",
@@ -71,8 +75,7 @@
     };
   </script>
 
-  <!-- Gate / Bienvenida -->
-  <div id="gate" class="fixed inset-0 z-[100] hero flex items-center justify-center" style="--hero-url: url(./img/hero.jpg);"> 
+  <div id="gate" class="fixed inset-0 z-[100] hero flex items-center justify-center" style="--hero-url: url(./img/hero.jpg);">
     <div class="text-center text-white px-6">
       <h1 class="text-4xl sm:text-5xl font-regular">MIS 15 <span id="gateNombre">ISA</span></h1>
       <p class="mt-4">QUIERO QUE SEAS PARTE DE ESTE MOMENTO TAN IMPORTANTE PARA MI</p>
@@ -80,13 +83,10 @@
     </div>
   </div>
 
-  <!-- 1) DIV: IMAGEN 1 (hero con tu link) -->
   <section id="hero" class="hero min-h-[75vh] flex items-end" src="./img/hero.jpg">
     <div class="w-full max-w-3xl mx-auto px-4 pb-12 text-white">
-      <!-- 2) DIV: MIS 15 ISA -->
       <p class="badge opacity-90">MIS 15</p>
       <h1 class="text-5xl font-regular mt-2" id="tituloNombre">ISA</h1>
-      <!-- 3) DIV: CONTADOR -->
       <div class="mt-6 grid grid-cols-4 gap-2 text-center">
         <div><div id="dd" class="text-3xl font-bold">–</div><div class="text-xs">DÍAS</div></div>
         <div><div id="hh" class="text-3xl font-bold">–</div><div class="text-xs">HORAS</div></div>
@@ -96,7 +96,6 @@
     </div>
   </section>
 
-  <!-- 4) DIV: CARRUSEL 3 FOTOS (auto) -->
   <section class="sec">
     <div class="max-w-5xl mx-auto px-4">
       <div class="relative overflow-hidden rounded-2xl">
@@ -109,32 +108,30 @@
     </div>
   </section>
 
-  <!-- 5) ¿CUÁNDO? (secundario) -->
   <section class="sec sec-secundaria">
     <div class="max-w-4xl mx-auto px-4">
-      <div class="rounded-3xl p-6 sm:p-8 bg-[color:var(--brand-2)]/60 border border-[color:var(--brand)]/20">
-        <div class="flex items-center gap-3"> 
+      <div class="rounded-3xl p-6 sm:p-8 bg-[color:var(--brand-2)]/60">
+        <div class="flex items-center gap-3 justify-center">
           <svg class="w-6 h-6 pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
           <h2 class="text-2xl font-semibold">¿CUÁNDO?</h2>
         </div>
-        <p class="mt-2 text-lg" id="cuandoTxt">30 DE AGOSTO · 20:30 HS</p>
+        <p class="mt-2 text-lg text-center" id="cuandoTxt">30 DE AGOSTO · 20:30 HS</p>
       </div>
     </div>
   </section>
 
-  <!-- 6) ¿DÓNDE? (primario) -->
   <section class="sec">
     <div class="icon-container">
       <span id="iconsdiamond"></span>
       </div>
     <div class="max-w-4xl mx-auto px-4">
       <div class="rounded-3xl p-6 sm:p-8 bg-[color:var(--brand)] text-[color:var(--color-blanco)]">
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 justify-center">
           <svg class="w-6 h-6 pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.16 7-11a7 7 0 1 0-14 0c0 4.84 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
           <h2 class="text-2xl font-semibold">¿DÓNDE?</h2>
         </div>
-        <p class="mt-2 text-lg"><span id="lugarNombre">La Rural Pergamino</span></p>
-        <div class="mt-4 grid gap-3 sm:grid-cols-[1fr_auto] items-center">
+        <p class="mt-2 text-lg text-center"><span id="lugarNombre">La Rural Pergamino</span></p>
+        <div class="mt-4 flex justify-center items-center gap-3">
           <a id="mapsLink" class="underline" target="_blank" rel="noopener">Abrir en Google Maps</a>
           <a id="mapBtn" target="_blank" class="btn btn-brand !bg-[color:var(--color-blanco)] !text-[color:var(--brand)]">Cómo llegar</a>
         </div>
@@ -142,31 +139,29 @@
     </div>
   </section>
 
-  <!-- 7) Dress code (secundario) -->
   <section class="sec sec-secundaria">
     <div class="max-w-4xl mx-auto px-4">
-      <div class="rounded-3xl p-6 sm:p-8 bg-[color:var(--brand-2)]/60 border border-[color:var(--brand)]/20">
-        <div class="flex items-center gap-3">
+      <div class="rounded-3xl p-6 sm:p-8 bg-[color:var(--brand-2)]/60">
+        <div class="flex items-center gap-3 justify-center">
           <div id="#iconDiamond"></div>
           <svg class="w-6 h-6 pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 6l4 3 4-3M4 20l2-9 6-2 6 2 2 9H4Z"/></svg>
           <h2 class="text-2xl font-semibold">DRESS CODE</h2>
         </div>
-        <p class="mt-2 text-lg" id="dressTxt">Formal & elegante</p>
+        <p class="mt-2 text-lg text-center" id="dressTxt">Formal & elegante</p>
       </div>
     </div>
   </section>
 
-  <!-- 8) REGALOS (primario) -->
   <section class="sec">
     <div class="max-w-4xl mx-auto px-4">
       <div class="rounded-3xl p-6 sm:p-8 bg-[color:var(--brand)] text-[color:var(--color-blanco)]">
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 justify-center">
           <svg class="w-6 h-6 pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12v8H4v-8M2 12h20M12 4v8M7 8l5-4 5 4"/></svg>
           <h2 class="text-2xl font-semibold">REGALOS</h2>
         </div>
-        <p class="mt-2 text-lg">Nada es más importante que tu presencia.
-          Si deseás hacerme un presente:</p>
-        <div class="mt-3 grid sm:grid-cols-2 gap-3">
+        <p class="mt-2 text-lg text-center">Nada es más importante que tu presencia.
+          <br> Si deseás hacerme un presente:</p>
+        <div class="mt-3 grid sm:grid-cols-2 gap-3 text-left">
           <div><span class="opacity-90">Titular:</span> <span id="titular" class="font-semibold">—</span></div>
           <div><span class="opacity-90">Banco:</span> <span id="banco" class="font-semibold">—</span></div>
           <div><span class="opacity-90">Cuenta:</span> <span id="cuenta" class="font-semibold">—</span></div>
@@ -177,7 +172,6 @@
     </div>
   </section>
 
-  <!-- 9) Carrusel 3 imágenes -->
   <section class="sec">
     <div class="max-w-5xl mx-auto px-4">
       <div class="relative overflow-hidden rounded-2xl">
@@ -190,27 +184,23 @@
     </div>
   </section>
 
-  <!-- 10) Fotos de invitados / hashtag (secundario) -->
   <section class="sec sec-secundaria">
     <div class="max-w-4xl mx-auto px-4">
-      <div class="rounded-3xl p-6 sm:p-8 bg-[color:var(--brand-2)]/60 border border-[color:var(--brand)]/20">
-        <div class="flex items-center gap-3">
-          <!-- Mejor icono de cámara -->
+      <div class="rounded-3xl p-6 sm:p-8 bg-[color:var(--brand-2)]/60">
+        <div class="flex items-center gap-3 justify-center">
           <svg class="w-6 h-6 pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h4l2-2h4l2 2h4v12H4V8Z"/><circle cx="12" cy="14" r="4"/></svg>
           <h2 class="text-2xl font-semibold">¡QUIERO VER TUS FOTOS!</h2>
         </div>
-        <p class="mt-2 text-lg">Podés usar mi hashtag en Instagram: <span id="hashtag" class="font-semibold">#isafest</span></p>
+        <p class="mt-2 text-lg text-center">Podés usar mi hashtag en Instagram: <span id="hashtag" class="font-semibold">#isafest</span></p>
       </div>
     </div>
   </section>
 
-  <!-- 11) Confirmá tu asistencia -->
   <section id="rsvp" class="sec">
     <div class="max-w-3xl mx-auto px-4">
       <div class="rounded-3xl p-6 sm:p-8 border border-[color:var(--brand)]/20">
         <h2 class="text-2xl font-semibold">Confirmá tu asistencia</h2>
         <form id="rsvpForm" class="mt-6 grid gap-4">
-          <!-- cuántas personas -->
           <div>
             <label class="block text-sm mb-2">¿Cuántas personas confirmarías?</label>
             <div class="flex gap-4">
@@ -219,7 +209,6 @@
               <label class="inline-flex items-center gap-2"><input type="radio" name="cant" value="3"> 3</label>
             </div>
           </div>
-          <!-- nombre y alimentación -->
           <div class="grid sm:grid-cols-2 gap-4">
             <input required class="rounded-xl border px-4 py-3" name="nombre" placeholder="Nombre" />
             <input required class="rounded-xl border px-4 py-3" name="apellido" placeholder="Apellido" />
@@ -234,7 +223,6 @@
               <option value="Otra">Otra (aclaro en mensaje)</option>
             </select>
           </div>
-          <!-- música -->
           <div>
             <label class="block text-sm mb-2">Recomendá música (opcional)</label>
             <textarea name="musica" class="rounded-xl border px-4 py-3" rows="3" placeholder="Tema/Artista que te gustaría escuchar"></textarea>
@@ -245,39 +233,42 @@
     </div>
   </section>
 
-  <!-- 12) Foto -->
   <section class="sec">
     <div class="max-w-4xl mx-auto px-4">
       <img id="imgFinal" class="w-full rounded-3xl object-cover aspect-[16/9]" src="./img/isa-31.jpg" alt="foto final">
     </div>
   </section>
 
-  <!-- 13) Texto final -->
   <section class="sec">
     <div class="max-w-3xl mx-auto px-4 text-center">
       <h2 class="text-3xl font-extrabold">¡TE ESPERO!</h2>
     </div>
   </section>
-
+  
+  <button id="muteBtn" class="control-audio">🔊</button>
   <footer class="py-10 text-center text-sm">
     <p> ♥ <span id="nombreFooter">Isa</span></p>
     <div style="display: flex; justify-content: center;">
-       <img src="img/logo.png" alt="isa fest" width="200px" height: auto;>
+      <img src="img/logo.png" alt="isa fest" style="width: 200px; height: auto;">
     </div>
   </footer>
 
-
-
-    <!-- Botón mute opcional -->
   <button id="muteBtn" class="mute" style="display:none">🔊</button>
-  
+
   <script>
     const $ = s => document.querySelector(s);
     const CONF = window.CONF;
 
     // Gate
     $('#gateNombre').textContent = CONF.nombre;
-    $('#gateBtn').addEventListener('click',()=>{document.body.classList.remove('overflow-hidden');$('#gate').classList.add('hidden');});
+    
+    /* --- SOLUCIÓN TAREA 1 --- */
+    // Modificamos el evento de click para que también reproduzca la música.
+    $('#gateBtn').addEventListener('click', () => {
+        document.body.classList.remove('overflow-hidden');
+        $('#gate').classList.add('hidden');
+        $('#bgm').play(); // <-- LÍNEA AÑADIDA
+    });
 
     // Hero image + texts
     document.getElementById('hero').style.setProperty('--hero-url', `url('${CONF.imgHero||'./img/hero.jpg'}')`);
@@ -319,7 +310,6 @@
     function setupCarousel(id, imgs){
       const el = document.getElementById(id);
       if(!el) return;
-      // Reemplazar imágenes si pasaste URLs
       if(Array.isArray(imgs) && imgs.length === 3){
         [...el.children].forEach((img,i)=>{img.src = imgs[i];});
       }
